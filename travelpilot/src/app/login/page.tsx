@@ -1,20 +1,23 @@
+'use client';
+
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Compass } from 'lucide-react';
 
 const Login = () => {
     const [formData, setFormData] = useState({ email: '', password: '' });
     const [error, setError] = useState('');
     const { login } = useAuth();
-    const navigate = useNavigate();
+    const router = useRouter();
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError('');
         const res = await login(formData.email, formData.password);
         if (res.success) {
-            navigate('/dashboard');
+            router.push('/dashboard');
         } else {
             setError(res.message);
         }
@@ -79,7 +82,7 @@ const Login = () => {
 
                 <p className="mt-8 text-center text-sm text-slate-400">
                     Don't have an account?{' '}
-                    <Link to="/register" className="text-blue-400 hover:text-blue-300 font-medium transition-colors">
+                    <Link href="/register" className="text-blue-400 hover:text-blue-300 font-medium transition-colors">
                         Create account
                     </Link>
                 </p>
